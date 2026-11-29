@@ -1,3 +1,22 @@
+// ===== THEME =====
+const themeToggle = document.getElementById("themeToggle");
+const themeIcon = document.getElementById("themeIcon");
+const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeIcon.textContent = theme === "light" ? "☀️" : "🌙";
+  metaTheme.setAttribute("content", theme === "light" ? "#f8fafc" : "#0a0e1a");
+}
+
+applyTheme(localStorage.getItem("theme") || "dark");
+
+themeToggle.addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  applyTheme(next);
+  localStorage.setItem("theme", next);
+});
+
 // ===== TYPING EFFECT =====
 const roles = [
   "Web Developer",
@@ -32,14 +51,21 @@ function type() {
 
 if (typedEl) type();
 
-// ===== NAVBAR SCROLL =====
+// ===== NAVBAR SCROLL & PROGRESS =====
 const navbar = document.getElementById("navbar");
 const backToTop = document.getElementById("backToTop");
+const progressBar = document.getElementById("scrollProgress");
 
-window.addEventListener("scroll", () => {
-  navbar.classList.toggle("scrolled", window.scrollY > 40);
-  backToTop.classList.toggle("show", window.scrollY > 500);
-});
+window.addEventListener(
+  "scroll",
+  () => {
+    navbar.classList.toggle("scrolled", window.scrollY > 40);
+    backToTop.classList.toggle("show", window.scrollY > 500);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+  },
+  { passive: true }
+);
 
 // ===== MOBILE MENU =====
 const hamburger = document.getElementById("hamburger");
@@ -72,6 +98,25 @@ const revealObserver = new IntersectionObserver(
 
 document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
 
+// ===== ACTIVE NAV LINK =====
+const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+const sectionObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      navAnchors.forEach((link) =>
+        link.classList.toggle(
+          "active",
+          link.getAttribute("href") === `#${entry.target.id}`
+        )
+      );
+    });
+  },
+  { rootMargin: "-40% 0px -55% 0px" }
+);
+
+document.querySelectorAll("main section[id]").forEach((s) => sectionObserver.observe(s));
+
 // ===== ANIMATED COUNTERS =====
 const counterObserver = new IntersectionObserver(
   (entries) => {
@@ -98,6 +143,20 @@ const counterObserver = new IntersectionObserver(
 
 document.querySelectorAll(".stat-num").forEach((el) => counterObserver.observe(el));
 
+// ===== PROJECT FILTERS =====
+const filterBtns = document.querySelectorAll(".filter-btn");
+
+filterBtns.forEach((btn) =>
+  btn.addEventListener("click", () => {
+    filterBtns.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    const filter = btn.dataset.filter;
+    document.querySelectorAll(".project-card").forEach((card) => {
+      card.classList.toggle("hidden", filter !== "all" && card.dataset.category !== filter);
+    });
+  })
+);
+
 // ===== CONTACT FORM (mailto) =====
 const contactForm = document.getElementById("contactForm");
 
@@ -111,6 +170,11 @@ contactForm.addEventListener("submit", (e) => {
   const body = encodeURIComponent(`Ad: ${name}\nE-posta: ${email}\n\n${message}`);
 
   window.location.href = `mailto:ornek@mail.com?subject=${subject}&body=${body}`;
+
+  const note = document.getElementById("formNote");
+  note.textContent = "✅ Mail uygulamanız açıldı — göndermeyi unutmayın!";
+  note.classList.add("success");
+  contactForm.reset();
 });
 
 // ===== YEAR =====

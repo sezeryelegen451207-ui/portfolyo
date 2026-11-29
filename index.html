@@ -5,12 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Adın Soyadın — Web Developer</title>
   <meta name="description" content="Web Developer — Modern, hızlı ve responsive web siteleri ve uygulamalar geliştiriyorum." />
+  <meta name="theme-color" content="#0a0e1a" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Adın Soyadın — Web Developer" />
+  <meta property="og:description" content="Modern, hızlı ve kullanıcı odaklı web siteleri ve uygulamalar geliştiriyorum." />
+  <meta property="og:url" content="https://sezeryelegen451207-ui.github.io/portfolyo/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Adın Soyadın — Web Developer" />
+  <meta name="twitter:description" content="Modern, hızlı ve responsive web çözümleri." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <a class="skip-link" href="#content">İçeriğe geç</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <div class="bg-glow" aria-hidden="true"></div>
 
   <!-- ===== NAVBAR ===== -->
@@ -24,13 +35,18 @@
         <a href="#deneyim">Deneyim</a>
         <a href="#iletisim" class="btn btn-sm">İletişim</a>
       </nav>
-      <button class="hamburger" id="hamburger" aria-label="Menü">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Tema değiştir" title="Tema değiştir">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Menü">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main>
+  <main id="content">
     <!-- ===== HERO ===== -->
     <section class="hero" id="hero">
       <div class="container hero-inner">
@@ -159,9 +175,14 @@
       <div class="container">
         <h2 class="section-title reveal">Projeler</h2>
         <p class="section-sub reveal">Son zamanlarda üzerinde çalıştığım bazı işler</p>
+        <div class="project-filters reveal">
+          <button class="filter-btn active" data-filter="all">Tümü</button>
+          <button class="filter-btn" data-filter="frontend">Frontend</button>
+          <button class="filter-btn" data-filter="fullstack">Fullstack</button>
+        </div>
         <div class="projects-grid">
 
-          <article class="project-card reveal">
+          <article class="project-card reveal" data-category="fullstack">
             <div class="project-thumb thumb-1">🛒</div>
             <div class="project-body">
               <h3>E-Ticaret Sitesi</h3>
@@ -174,7 +195,7 @@
             </div>
           </article>
 
-          <article class="project-card reveal">
+          <article class="project-card reveal" data-category="frontend">
             <div class="project-thumb thumb-2">📝</div>
             <div class="project-body">
               <h3>Not Alma Uygulaması</h3>
@@ -187,7 +208,7 @@
             </div>
           </article>
 
-          <article class="project-card reveal">
+          <article class="project-card reveal" data-category="frontend">
             <div class="project-thumb thumb-3">🌤️</div>
             <div class="project-body">
               <h3>Hava Durumu Uygulaması</h3>
@@ -200,7 +221,7 @@
             </div>
           </article>
 
-          <article class="project-card reveal">
+          <article class="project-card reveal" data-category="frontend">
             <div class="project-thumb thumb-4">💼</div>
             <div class="project-body">
               <h3>Firma Tanıtım Sitesi</h3>
@@ -298,7 +319,7 @@
               <textarea id="message" name="message" rows="5" placeholder="Projenizden bahsedin..." required></textarea>
             </div>
             <button type="submit" class="btn btn-primary btn-full">Mesaj Gönder ✉️</button>
-            <p class="form-note">Form mail uygulamanızı açar — göndere basmanız yeterli.</p>
+            <p class="form-note" id="formNote">Form mail uygulamanızı açar — göndere basmanız yeterli.</p>
           </form>
         </div>
       </div>
