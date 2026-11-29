@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adın Soyadın — Web Developer</title>
+  <meta name="description" content="Web Developer — Modern, hızlı ve responsive web siteleri ve uygulamalar geliştiriyorum." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="logo">&lt;<span>dev</span>/&gt;</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#hakkimda">Hakkımda</a>
+        <a href="#beceriler">Beceriler</a>
+        <a href="#projeler">Projeler</a>
+        <a href="#deneyim">Deneyim</a>
+        <a href="#iletisim" class="btn btn-sm">İletişim</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Menü">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="hero-hello">👋 Merhaba, ben</p>
+          <h1>Adın <span class="gradient-text">Soyadın</span></h1>
+          <h2 class="hero-role">
+            <span id="typed"></span><span class="cursor">|</span>
+          </h2>
+          <p class="hero-desc">
+            Modern, hızlı ve kullanıcı odaklı web siteleri ve uygulamalar geliştiriyorum.
+            Temiz kod, iyi tasarım ve detaylara verilen önem benim işim.
+          </p>
+          <div class="hero-cta">
+            <a href="#projeler" class="btn btn-primary">Projelerimi Gör</a>
+            <a href="#iletisim" class="btn btn-ghost">Benimle İletişime Geç</a>
+          </div>
+          <div class="hero-socials">
+            <a href="https://github.com/kullaniciadi" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            </a>
+            <a href="https://linkedin.com/in/kullaniciadi" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+            </a>
+            <a href="https://twitter.com/kullaniciadi" target="_blank" rel="noopener" aria-label="X / Twitter">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="code-window">
+            <div class="code-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">developer.js</span></div>
+            <pre class="code-body"><code><span class="c-key">const</span> <span class="c-var">developer</span> = {
+  name: <span class="c-str">'Adın Soyadın'</span>,
+  role: <span class="c-str">'Web Developer'</span>,
+  skills: [<span class="c-str">'HTML'</span>, <span class="c-str">'CSS'</span>, <span class="c-str">'JS'</span>, <span class="c-str">'React'</span>],
+  passion: <span class="c-str">'temiz kod 🚀'</span>,
+
+  <span class="c-fn">hire</span>() {
+    <span class="c-key">return</span> <span class="c-str">'harika bir proje!'</span>;
+  }
+};</code></pre>
+          </div>
+        </div>
+      </div>
+      <a href="#hakkimda" class="scroll-hint" aria-label="Aşağı kaydır">
+        <span class="mouse"></span>
+      </a>
+    </section>
+
+    <!-- ===== HAKKIMDA ===== -->
+    <section class="section" id="hakkimda">
+      <div class="container">
+        <h2 class="section-title reveal">Hakkımda</h2>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p>
+              Merhaba! Ben <strong>Adın Soyadın</strong>, web geliştirme tutkusu olan bir
+              <strong>Web Developer</strong>ım. Kullanıcı deneyimini ön planda tutarak,
+              modern teknolojilerle hızlı, güvenli ve ölçeklenebilir web çözümleri üretiyorum.
+            </p>
+            <p>
+              Frontend tarafında <strong>React</strong> ve <strong>modern CSS</strong> ile arayüzler,
+              backend tarafında <strong>Node.js</strong> ile API'ler geliştiriyorum. Öğrenmeye
+              açığım ve her projede kendimi bir adım ileri taşıyorum.
+            </p>
+            <div class="about-stats">
+              <div class="stat">
+                <span class="stat-num" data-count="15">0</span><span class="stat-plus">+</span>
+                <span class="stat-label">Tamamlanan Proje</span>
+              </div>
+              <div class="stat">
+                <span class="stat-num" data-count="3">0</span><span class="stat-plus">+</span>
+                <span class="stat-label">Yıl Deneyim</span>
+              </div>
+              <div class="stat">
+                <span class="stat-num" data-count="10">0</span><span class="stat-plus">+</span>
+                <span class="stat-label">Mutlu Müşteri</span>
+              </div>
+            </div>
+          </div>
+          <div class="about-card reveal">
+            <div class="avatar">👨‍💻</div>
+            <ul class="about-info">
+              <li><span>Konum</span><strong>İstanbul, Türkiye</strong></li>
+              <li><span>E-posta</span><strong>ornek@mail.com</strong></li>
+              <li><span>Durum</span><strong class="status-open">● Freelance / İş Fırsatına Açık</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BECERİLER ===== -->
+    <section class="section section-alt" id="beceriler">
+      <div class="container">
+        <h2 class="section-title reveal">Beceriler</h2>
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <div class="skill-icon">🎨</div>
+            <h3>Frontend</h3>
+            <div class="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span><span>Tailwind</span></div>
+          </div>
+          <div class="skill-card reveal">
+            <div class="skill-icon">⚙️</div>
+            <h3>Backend</h3>
+            <div class="tags"><span>Node.js</span><span>Express</span><span>REST API</span><span>MongoDB</span><span>PostgreSQL</span></div>
+          </div>
+          <div class="skill-card reveal">
+            <div class="skill-icon">🛠️</div>
+            <h3>Araçlar</h3>
+            <div class="tags"><span>Git</span><span>GitHub</span><span>VS Code</span><span>Figma</span><span>Vercel</span></div>
+          </div>
+          <div class="skill-card reveal">
+            <div class="skill-icon">📱</div>
+            <h3>Diğer</h3>
+            <div class="tags"><span>Responsive Design</span><span>SEO</span><span>Performans</span><span>Git Flow</span><span>Agile</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROJELER ===== -->
+    <section class="section" id="projeler">
+      <div class="container">
+        <h2 class="section-title reveal">Projeler</h2>
+        <p class="section-sub reveal">Son zamanlarda üzerinde çalıştığım bazı işler</p>
+        <div class="projects-grid">
+
+          <article class="project-card reveal">
+            <div class="project-thumb thumb-1">🛒</div>
+            <div class="project-body">
+              <h3>E-Ticaret Sitesi</h3>
+              <p>React ve Node.js ile geliştirilmiş, sepet ve ödeme sistemi içeren tam kapsamlı e-ticaret uygulaması.</p>
+              <div class="tags"><span>React</span><span>Node.js</span><span>MongoDB</span></div>
+              <div class="project-links">
+                <a href="#" target="_blank" rel="noopener">Canlı Demo ↗</a>
+                <a href="#" target="_blank" rel="noopener">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-thumb thumb-2">📝</div>
+            <div class="project-body">
+              <h3>Not Alma Uygulaması</h3>
+              <p>Kategori filtreleme, arama ve karanlık tema özelliklerine sahip, localStorage destekli not uygulaması.</p>
+              <div class="tags"><span>JavaScript</span><span>CSS</span><span>LocalStorage</span></div>
+              <div class="project-links">
+                <a href="#" target="_blank" rel="noopener">Canlı Demo ↗</a>
+                <a href="#" target="_blank" rel="noopener">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-thumb thumb-3">🌤️</div>
+            <div class="project-body">
+              <h3>Hava Durumu Uygulaması</h3>
+              <p>OpenWeather API kullanarak şehir bazlı anlık hava durumu ve 5 günlük tahmin gösteren responsive uygulama.</p>
+              <div class="tags"><span>React</span><span>API</span><span>Axios</span></div>
+              <div class="project-links">
+                <a href="#" target="_blank" rel="noopener">Canlı Demo ↗</a>
+                <a href="#" target="_blank" rel="noopener">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-thumb thumb-4">💼</div>
+            <div class="project-body">
+              <h3>Firma Tanıtım Sitesi</h3>
+              <p>SEO dostu, tamamen responsive ve yüksek performanslı kurumsal tanıtım web sitesi.</p>
+              <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+              <div class="project-links">
+                <a href="#" target="_blank" rel="noopener">Canlı Demo ↗</a>
+                <a href="#" target="_blank" rel="noopener">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DENEYİM ===== -->
+    <section class="section section-alt" id="deneyim">
+      <div class="container">
+        <h2 class="section-title reveal">Deneyim & Eğitim</h2>
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">2023 — Günümüz</span>
+              <h3>Freelance Web Developer</h3>
+              <p>Müşteriler için modern web siteleri, e-ticaret çözümleri ve özel web uygulamaları geliştiriyorum.</p>
+            </div>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">2022 — 2023</span>
+              <h3>Frontend Geliştirici — Şirket Adı</h3>
+              <p>React tabanlı kurumsal projelerde arayüz geliştirme, API entegrasyonu ve performans iyileştirmeleri.</p>
+            </div>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">2019 — 2023</span>
+              <h3>Bilgisayar Mühendisliği — Üniversite Adı</h3>
+              <p>Yazılım mühendisliği temelleri, veri yapıları, algoritmalar ve web teknolojileri eğitimi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== İLETİŞİM ===== -->
+    <section class="section" id="iletisim">
+      <div class="container">
+        <h2 class="section-title reveal">İletişim</h2>
+        <p class="section-sub reveal">Bir proje fikrin mi var? Birlikte hayata geçirelim. 🚀</p>
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <div class="contact-item">
+              <span class="contact-icon">📧</span>
+              <div>
+                <h4>E-posta</h4>
+                <a href="mailto:ornek@mail.com">ornek@mail.com</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">📍</span>
+              <div>
+                <h4>Konum</h4>
+                <p>İstanbul, Türkiye</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">💬</span>
+              <div>
+                <h4>Sosyal</h4>
+                <div class="tags">
+                  <a href="https://github.com/kullaniciadi" target="_blank" rel="noopener">GitHub</a>
+                  <a href="https://linkedin.com/in/kullaniciadi" target="_blank" rel="noopener">LinkedIn</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <form class="contact-form reveal" id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Ad Soyad</label>
+                <input type="text" id="name" name="name" placeholder="Adınız Soyadınız" required />
+              </div>
+              <div class="form-group">
+                <label for="email">E-posta</label>
+                <input type="email" id="email" name="email" placeholder="ornek@mail.com" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="message">Mesaj</label>
+              <textarea id="message" name="message" rows="5" placeholder="Projenizden bahsedin..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Mesaj Gönder ✉️</button>
+            <p class="form-note">Form mail uygulamanızı açar — göndere basmanız yeterli.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> Adın Soyadın — Tüm hakları saklıdır.</p>
+      <p class="footer-made">💻 ile el yapımı</p>
+    </div>
+  </footer>
+
+  <a href="#hero" class="back-to-top" id="backToTop" aria-label="Yukarı dön">↑</a>
+
+  <script src="script.js"></script>
+</body>
+</html>
