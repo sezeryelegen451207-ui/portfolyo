@@ -18,6 +18,7 @@ themeToggle.addEventListener("click", () => {
 });
 
 // ===== TYPING EFFECT =====
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const roles = [
   "Web Developer",
   "Frontend Developer",
@@ -156,6 +157,26 @@ filterBtns.forEach((btn) =>
     });
   })
 );
+
+// ===== 3D TILT CARDS =====
+const canTilt = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+if (canTilt && !prefersReducedMotion) {
+  document.querySelectorAll(".project-card, .code-window").forEach((el) => {
+    el.addEventListener("mousemove", (e) => {
+      const rect = el.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      el.style.transition = "transform 0.08s linear, box-shadow 0.3s ease";
+      el.style.transform = `perspective(800px) rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) translateY(-6px)`;
+    });
+
+    el.addEventListener("mouseleave", () => {
+      el.style.transition = "transform 0.5s ease, box-shadow 0.3s ease";
+      el.style.transform = "";
+    });
+  });
+}
 
 // ===== CONTACT FORM (mailto) =====
 const contactForm = document.getElementById("contactForm");

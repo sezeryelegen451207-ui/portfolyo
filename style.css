@@ -69,6 +69,24 @@ ul { list-style: none; }
   pointer-events: none;
 }
 
+/* ===== 3D BACKGROUND ===== */
+#bg3d {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+[data-theme="light"] #bg3d {
+  opacity: 0.55;
+}
+
+.project-card,
+.code-window {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
 /* ===== SKIP LINK & SCROLL PROGRESS ===== */
 .skip-link {
   position: fixed;
